@@ -25,6 +25,8 @@ npx price-guard skill
 
 The second command writes the same instructions to `.claude/skills` for Claude Code and `.agents/skills` for Codex and Gemini CLI. You can read them at [/skill.md](/skill.md). Restart the agent afterwards.
 
+No program yet? `npx price-guard example` creates `bot.mjs` and shows the command that starts it.
+
 Already have a key? Put `LPG_STELLAR_KEY=...` in the project's `.env` file and skip the setup step. The [API keys page](/account) has ready templates for `.env`, the task and a first program.
 
 For a local server, first run `npx price-guard setup --url http://localhost:3000`. The address is remembered.
@@ -146,6 +148,7 @@ A treasury can also pay for the agent. Take `account` from `npx price-guard stat
 |---|---|
 | `NETWORK` | Give the sandbox network access, or check the URL |
 | The API keys page shows 0 calls | The agent uses a key of its own wallet. Compare `key.prefix` in the answer of `price` with the keys on the page. To count on your account, put a key from the page in `.env` |
+| `Cannot find module ... bot.mjs` | The program does not exist yet: `npx price-guard example` creates it |
 | `KEY_LIMIT` | `npx price-guard status`, then `revoke` a key that is not in use |
 | `RATE_LIMITED`, `QUOTA_EXCEEDED` | Wait, or choose a bigger plan |
 | `CHECKOUT_FAILED` | `npx price-guard fund` |

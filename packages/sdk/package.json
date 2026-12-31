@@ -1,6 +1,6 @@
 {
   "name": "@longtokit/stellar",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "keywords": ["stellar", "soroban", "oracle", "price", "sep-40"],
   "author": "LongToKit",
   "repository": { "type": "git", "url": "git+https://github.com/longtokit/longto-price-guard.git", "directory": "packages/sdk" },

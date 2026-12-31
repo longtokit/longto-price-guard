@@ -2,6 +2,14 @@
 
 `@longtokit/stellar` (SDK) and `@longtokit/stellar-cli` share one version number.
 
+## 0.1.6 (2026-12-31)
+
+**CLI**
+- `price-guard example` creates `bot.mjs`, a first program, and shows the commands that start it. It never replaces an existing file.
+
+**SDK**
+- No change in the code.
+
 ## 0.1.5 (2026-12-31)
 
 **CLI**

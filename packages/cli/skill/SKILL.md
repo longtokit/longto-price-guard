@@ -24,7 +24,7 @@ If your user already has a key in `.env` as `LPG_STELLAR_KEY`, skip step 1 and s
    - `3`: refused. **Stop the action that needed the price.** Do not use an older price, another API or your own estimate. Tell your user the `code`. `npx price-guard check EURUSD_LIVE` shows which oracle is the problem.
    - `4`: a plan or quota limit. See "Buying a plan".
    - `1` or `2`: follow `action`. No answer means no price.
-4. **Use it in code.** The SDK is `@longtokit/stellar`. Start the program with the key from the file:
+4. **Use it in code.** The SDK is `@longtokit/stellar`. `npx price-guard example` creates `bot.mjs`, a first program, without replacing an existing one, and lists the commands to start it. Start the program with the key from the file:
    `node --env-file=.price-guard/key.env bot.mjs`
 
 ```js

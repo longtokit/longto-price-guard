@@ -9,6 +9,7 @@ npm install @longtokit/stellar @longtokit/stellar-cli
 npx price-guard skill    # instructions for Claude Code, Codex and Gemini CLI
 npx price-guard setup    # wallet and Free API key
 npx price-guard price    # a price (exit code 0) or a refusal (exit code 3)
+npx price-guard example  # creates bot.mjs, a first program, and shows how to start it
 ```
 
 Run `npx price-guard --help` for every command. Output is JSON.

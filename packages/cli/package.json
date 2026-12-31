@@ -1,6 +1,6 @@
 {
   "name": "@longtokit/stellar-cli",
-  "version": "0.1.5",
+  "version": "0.1.6",
   "description": "Command line for AI agents: get an API key, buy a plan and read guarded prices on Stellar testnet.",
   "keywords": ["stellar", "soroban", "oracle", "price", "ai-agent", "agent-skill", "cli"],
   "license": "MIT",
@@ -11,7 +11,7 @@
   "publishConfig": { "access": "public" },
   "type": "module",
   "bin": { "price-guard": "dist/cli.js" },
-  "files": ["dist", "skill", "README.md", "LICENSE"],
+  "files": ["dist", "skill", "template", "README.md", "LICENSE"],
   "engines": { "node": ">=22.13" },
   "scripts": { "build": "tsc -p tsconfig.json", "prepack": "npm run build" },
   "dependencies": {

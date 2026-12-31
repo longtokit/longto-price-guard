@@ -128,7 +128,7 @@ npm run demo               # healthy -> vault opens; manipulated -> blocked; sta
 npm run dev                # dashboard on http://localhost:3000/dashboard
 
 # hosted API and subscriptions
-npm test                   # 30 service, SDK, CLI and storage tests (no network needed)
+npm test                   # 31 service, SDK, CLI and storage tests (no network needed)
 npm run deploy:subscription  # after `npm run deploy`: deploys the subscription contract + 3 paid plans
 npm run demo:subscription  # treasury pays for an org on-chain; the org gets a key and a guarded price
 npm run watch              # alert worker (optional)
@@ -242,7 +242,7 @@ Subscription: a treasury paid for another account's team plan [`9f8bae0f…`](ht
 
 Install from npm. GitHub Packages has the same versions, but needs a GitHub token even to install. Changes are in [CHANGELOG.md](CHANGELOG.md) and on the [releases page](https://github.com/longtokit/longto-price-guard/releases).
 
-To release: raise the version of both packages, add a section to `CHANGELOG.md`, publish to npm, then push a tag such as `v0.1.5`. `.github/workflows/release.yml` does the rest.
+To release: raise the version of both packages, add a section to `CHANGELOG.md`, publish to npm, then push a tag such as `v0.1.6`. `.github/workflows/release.yml` does the rest.
 
 ## License
 

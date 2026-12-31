@@ -160,6 +160,19 @@ test("an API key in .env works without a setup, the empty template does not", as
   assert.match((await cli("status")).note, /another key, from \.env/);
 });
 
+test("example creates a program that runs, and never replaces a file", async (t) => {
+  const { cwd, cli } = await setup(t);
+  const none = await cli("example");
+  assert.deepEqual([none.ok, none.created, none.run], [true, true, ["npm install @longtokit/stellar", "npx price-guard setup", "node --env-file=.price-guard/key.env bot.mjs"]]);
+  await cli("setup");
+  writeFileSync(join(cwd, "bot.mjs"), "mine");
+  const again = await cli("example");
+  assert.deepEqual([again.created, again.run.length], [false, 2]);
+  assert.equal(readFileSync(join(cwd, "bot.mjs"), "utf8"), "mine");
+  writeFileSync(join(cwd, ".env"), "LPG_STELLAR_KEY=lpg_stellar_test_x\n");
+  assert.equal((await cli("example")).run.at(-1), "node --env-file=.env bot.mjs");
+});
+
 test("a server that is down is named in the error", async (t) => {
   const { cli } = await setup(t);
   const r = await cli("setup", "--url", "http://127.0.0.1:9");

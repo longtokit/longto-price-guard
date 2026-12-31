@@ -1,5 +1,5 @@
-import { cpSync, mkdirSync } from "node:fs";
-import { join } from "node:path";
+import { constants, copyFileSync, cpSync, existsSync, mkdirSync } from "node:fs";
+import { dirname, join, relative } from "node:path";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
 import {
@@ -14,6 +14,7 @@ export const HELP = `price-guard: guarded prices on Stellar testnet, for AI agen
   setup [--name my-agent] [--url URL]   Create a wallet and an API key (Free plan). Safe to repeat
   price [FEED]                          One safe price, or a refusal (exit code 3)
   check [FEED]                          The report of every oracle, also when unsafe
+  example                               Create bot.mjs here, a first program, and show how to start it
   status                                Plan, expiry, usage and keys
   plans                                 Plans and prices
   buy --plan NAME --max AMOUNT          Show what a plan costs. Pays only with --yes
@@ -23,8 +24,8 @@ export const HELP = `price-guard: guarded prices on Stellar testnet, for AI agen
   skill                                 Install the instructions for Claude Code, Codex and Gemini CLI here
 
 Output is JSON. Exit codes: 0 done, 1 error, 2 wrong command, 3 price refused, 4 plan or quota limit.
-Secrets stay in .price-guard/ and are never printed. Start a program with the key:
-  node --env-file=.price-guard/key.env bot.mjs
+Secrets stay in .price-guard/ and are never printed. To start a program with the key:
+  node --env-file=.price-guard/key.env bot.mjs     (create bot.mjs with: price-guard example)
 
 LPG_STELLAR_KEY and PRICE_GUARD_URL are also read from .env in this folder.
 
@@ -78,6 +79,7 @@ export async function main(argv: string[], io: Io): Promise<number> {
       case "setup": print(await run.setup(o.name ?? "agent")); return 0;
       case "price": reader = run.guard(); print({ ok: true, ...(await reader.getPrice(arg ?? FEED)), key: run.keyInUse(), ...quotaNote(reader) }); return 0;
       case "check": reader = run.guard(); print({ ok: true, ...(await reader.check(arg ?? FEED)), key: run.keyInUse(), ...quotaNote(reader) }); return 0;
+      case "example": print(run.example()); return 0;
       case "status": print(await run.status()); return 0;
       case "plans": print({ ok: true, plans: await new StellarPriceGuardBilling({ baseUrl: run.url }).plans() }); return 0;
       case "buy": print(await run.buy(o)); return 0;
@@ -198,6 +200,28 @@ class Agent {
     };
   }
 
+  /** Writes bot.mjs, never over an existing file, and says how to start it with the key this folder has. */
+  example() {
+    let created = true;
+    try {
+      copyFileSync(fileURLToPath(new URL("../template/bot.mjs", import.meta.url)), join(this.io.cwd, "bot.mjs"), constants.COPYFILE_EXCL);
+    } catch (e) {
+      if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
+      created = false;
+    }
+    const steps: string[] = [];
+    if (!sdkInstalled(this.io.cwd)) steps.push("npm install @longtokit/stellar");
+    const env = this.io.env.LPG_STELLAR_KEY;
+    if (!env && !this.state?.key) steps.push("npx price-guard setup");
+    const file = this.keyFromFile ? ".env" : relative(this.io.cwd, join(this.store.dir, "key.env"));
+    steps.push(env && !this.keyFromFile ? "node bot.mjs" : `node "--env-file=${file}" bot.mjs`.replace(/"(\S+)"/, "$1"));
+    return {
+      ok: true, created, file: "bot.mjs",
+      ...(created ? {} : { note: "bot.mjs was already here and was not changed" }),
+      run: steps,
+    };
+  }
+
   async status() {
     const account = await this.login();
     const [info, keys] = [await account.info(), await account.keys()];
@@ -283,6 +307,12 @@ class Agent {
     }
     return { ...paid, active: false, note: "Paid. The plan can take a minute to appear: price-guard status" };
   }
+}
+
+/** Looks where Node looks: node_modules in this folder or above it. */
+function sdkInstalled(dir: string): boolean {
+  if (existsSync(join(dir, "node_modules", "@longtokit", "stellar", "package.json"))) return true;
+  return dirname(dir) !== dir && sdkInstalled(dirname(dir));
 }
 
 /** Claude Code reads .claude/skills; Codex and Gemini CLI read .agents/skills. */

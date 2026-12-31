@@ -1,4 +1,4 @@
-# Push a tag such as v0.1.5: tests, publishes both packages to GitHub Packages and creates the release.
+# Push a tag such as v0.1.6: tests, publishes both packages to GitHub Packages and creates the release.
 # npmjs.com is published by hand: npm publish -w @longtokit/stellar, then -w @longtokit/stellar-cli.
 name: Release
 on:

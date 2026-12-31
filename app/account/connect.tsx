@@ -33,7 +33,7 @@ Do not buy a plan without asking me.
   },
   {
     name: "bot.mjs",
-    where: <>Or start from this program. Run it with <code>node --env-file=.env bot.mjs</code>.</>,
+    where: <>Or start from this program: save it as <code>bot.mjs</code>, or let <code>npx price-guard example</code> create one. Run it with <code>node --env-file=.env bot.mjs</code>.</>,
     text: `import { StellarPriceGuard, UnsafePriceError } from "@longtokit/stellar";
 
 const guard = new StellarPriceGuard({
