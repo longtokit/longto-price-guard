@@ -25,10 +25,10 @@ npm run dev              # http://localhost:3000
 - `packages/cli` – `price-guard` for AI agents. `skill/SKILL.md` is also served at `/skill.md`; keep it in step with `guide/agents.md`. Never print a secret, never sign a payment that `verifyPayment` did not check.
 - `lib/` – shared by the Next.js API routes and the `scripts/` (no Next-only imports here).
 - `app/page.tsx` + `app/_landing` – landing page. The dashboard is `app/dashboard`; wallet login, keys and payment are in `app/account`. Every page uses the navbar, footer and styles in `app/_site`.
-- `brand` – logo sources and the brand guide. The site uses copies: `app/favicon.ico`, `app/icon.svg`, `app/apple-icon.png`, `public/brand`. Copy them again after a change.
+- Logo and icons: `app/favicon.ico`, `app/icon.svg`, `app/apple-icon.png`, `public/brand`.
 - `lib/feeds.ts` – the live and sandbox feeds.
 - `deployments/testnet.json` – public contract IDs written by `scripts/setup.ts`.
-- `docs/document-stellar/guide` – source of `/document`; register new pages in `lib/guide.ts`. Update it when the API, SDK or plans change. The programs in `examples.md` run in `tests/examples.test.ts`.
+- `content/guide` – source of `/document`; register new pages in `lib/guide.ts`. Update it when the API, SDK or plans change. The programs in `examples.md` run in `tests/examples.test.ts`.
 
 ## Reading the guard as an agent
 `GET /api/stellar/check` returns `{ report: { status, median, readings[] } }`. Only act on a price when `status === "OK"`.

@@ -16,7 +16,7 @@ import { SqliteStore } from "../lib/service/store";
 import { signWebhook } from "../lib/service/webhooks";
 import { StellarPriceGuardAccount } from "../packages/sdk/src";
 
-const guide = readFileSync("docs/document-stellar/guide/examples.md", "utf8");
+const guide = readFileSync("content/guide/examples.md", "utf8");
 /** Every "Save this as `file`" block of the page. */
 const files = new Map([...guide.matchAll(/Save this as `([^`]+)`[^\n]*\n\n```\w+\n([\s\S]*?)```/g)].map((m) => [m[1], m[2]]));
 

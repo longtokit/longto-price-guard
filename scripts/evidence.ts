@@ -62,6 +62,7 @@ ${paid ? `Subscription: a treasury paid for another account's ${paid.plan} plan 
 `,
 );
 
+// The next two files live next to the repository, not in it, and are skipped when missing.
 const open = healthy.txs.find((t) => t.label === "vault.open")!;
 const claims = `
 | Claim | Evidence |
@@ -74,5 +75,5 @@ ${paid && sub ? `| A treasury can pay for a team | Payment ${tx(paid.tx)} on con
 | One broken oracle cannot stop it | Test \`broken_oracle_does_not_break_guard\` |
 | The code is tested | \`npm run test:contracts\` and \`npm test\`, both offline |
 `;
-replaceBlock("docs/document-stellar/marketing/judges-brief.md", claims);
+replaceBlock("../docs/document-stellar/marketing/judges-brief.md", claims);
 replaceBlock("../document/business-plan/hackathon-submission.md", claims);

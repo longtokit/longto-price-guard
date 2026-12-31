@@ -21,7 +21,7 @@ On-chain price guards protect contracts. The bots, risk desks and AI agents arou
 
 **What is not new here:** multi-oracle medians exist on Stellar, including other projects in this hackathon, and so do on-chain subscriptions. Our contribution is the layer that brings an on-chain guard to off-chain teams.
 
-**Docs:** [`docs/document-stellar/guide`](docs/document-stellar/guide/index.md), served by the app at `/document`. Planned address: `https://stellar.longtokit.xyz`; until it answers, use `npm run dev`.
+**Docs:** [`content/guide`](content/guide/index.md), served by the app at [stellar.longtokit.xyz/document](https://stellar.longtokit.xyz/document).
 
 > Built for **Stellar Hacks: Full Orbit** (Dec 14–29, 2026). All code in this repo was written during the hackathon. The idea of "price sanity rails" comes from [LongToKit](https://github.com/longtokit/longtokit), our token-safety toolkit for Solana and Base (with an Ethereum Sepolia module); none of its code is used here.
 
@@ -79,8 +79,7 @@ lib/service/               hosted service: entitlement from chain, API keys, quo
 packages/sdk/              TypeScript SDK, no dependencies (@longtokit/stellar)
 packages/cli/              price-guard command and skill for AI agents (@longtokit/stellar-cli)
 tests/                     service + SDK tests, Stellar faked (npm test)
-docs/document-stellar/      guide (source of /document), marketing kit, analysis
-document/business-plan/    business plan and API/SDK guide (Vietnamese), submission text (English)
+content/guide/             source of /document
 scripts/deploy.sh          build + deploy all contracts to testnet, then run setup
 scripts/setup.ts           write deployments/testnet.json, configure the feed, seed mocks
 scripts/demo.ts            end-to-end run on testnet with explorer links
@@ -88,7 +87,7 @@ scripts/deploy-subscription.sh  deploy the subscription contract and publish the
 scripts/demo-subscription.ts    pay on-chain -> log in -> API key -> guarded price through the SDK
 scripts/watch.ts           alert worker: stores incidents, sends signed webhooks
 scripts/refeed.ts          set both feeds on a deployed guard, after checking the real oracles
-scripts/evidence.ts        copy deployments/*.json into this README and the judges' brief
+scripts/evidence.ts        copy deployments/*.json into this README
 scripts/chainlink.ts       read Chainlink testnet feeds straight from the proxy (npm run chainlink)
 ```
 

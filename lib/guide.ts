@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Marked } from "marked";
 
-/** Pages of /document in reading order. Sources: docs/document-stellar/guide/<slug>.md */
+/** Pages of /document in reading order. Sources: content/guide/<slug>.md */
 export const GUIDE = [
   { slug: "index", title: "Overview", group: "Start" },
   { slug: "quickstart", title: "Quickstart", group: "Start" },
@@ -24,7 +24,7 @@ export const guideHref = (slug: string) => (slug === "index" ? "/document" : `/d
 export function guidePage(slug: string) {
   const i = GUIDE.findIndex((p) => p.slug === slug);
   if (i < 0) return null;
-  const source = readFileSync(join(process.cwd(), "docs", "document-stellar", "guide", `${GUIDE[i].slug}.md`), "utf8");
+  const source = readFileSync(join(process.cwd(), "content", "guide", `${GUIDE[i].slug}.md`), "utf8");
   const marked = new Marked({
     walkTokens(t) {
       // `api.md#errors` works on GitHub; on the site it becomes /document/api#errors
