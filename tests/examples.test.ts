@@ -22,7 +22,8 @@ const files = new Map([...guide.matchAll(/Save this as `([^`]+)`[^\n]*\n\n```\w+
 
 const now = () => Math.floor(Date.now() / 1000);
 const until = async (ok: () => boolean) => {
-  for (let i = 0; i < 100 && !ok(); i++) await new Promise((r) => setTimeout(r, 50));
+  // Well above the 5 seconds that guard.mjs keeps an answer, also on a busy machine.
+  for (let i = 0; i < 600 && !ok(); i++) await new Promise((r) => setTimeout(r, 50));
   assert.ok(ok(), "timed out");
 };
 
@@ -136,7 +137,7 @@ test("code templates: website shares one call, alerts are verified", async (t) =
   const web = start("server.mjs", { PORT: String(port) });
   const rate = () => fetch(`http://127.0.0.1:${port}/rate`).then(async (r) => ({ status: r.status, body: await r.json() }), () => null);
   let first = await rate();
-  for (let i = 0; !first && i < 100; i++) { await new Promise((r) => setTimeout(r, 50)); first = await rate(); }
+  for (let i = 0; !first && i < 600; i++) { await new Promise((r) => setTimeout(r, 50)); first = await rate(); }
   assert.equal(first?.status, 200, web.text);
   await Promise.all(Array.from({ length: 20 }, rate));
   assert.equal(s.calls, 1);
@@ -145,7 +146,7 @@ test("code templates: website shares one call, alerts are verified", async (t) =
   const post = (body: string, secret: string) => fetch(`http://127.0.0.1:${port2}/`, { method: "POST", body, headers: { "x-price-guard-signature": signWebhook(secret, body, now()) } }).then((r) => r.status, () => 0);
   const event = (id: number, feed: string) => JSON.stringify({ type: "stellar.guard.status_changed", data: { id, feed, status: "DIVERGENCE", previous: "OK", median: null, at: now() } });
   let status = 0;
-  for (let i = 0; !status && i < 100; i++) { status = await post(event(1, "EURUSD_LIVE"), "whsec_other"); if (!status) await new Promise((r) => setTimeout(r, 50)); }
+  for (let i = 0; !status && i < 600; i++) { status = await post(event(1, "EURUSD_LIVE"), "whsec_other"); if (!status) await new Promise((r) => setTimeout(r, 50)); }
   assert.equal(status, 401);
   for (const [id, feed] of [[1, "EURUSD_LIVE"], [1, "EURUSD_LIVE"], [2, "EURUSD"]] as const) assert.equal(await post(event(id, feed), "whsec_x"), 204);
   await until(() => alerts.text.includes("Pause: DIVERGENCE (before: OK)"));
