@@ -233,6 +233,17 @@ Subscription: a treasury paid for another account's team plan [`9f8bae0f…`](ht
 - **The hosted API is an MVP.** One currency pair and no SLA. It stores data in SQLite on one server, or in Upstash Redis on serverless hosting. Limits are per account and a Stellar account is free to create; the per-IP limit on open endpoints is counted per server instance, so it slows abuse down but does not stop it. Webhook secrets are stored in plain text because they are needed for signing. A new payment can take 30 seconds to show up (cache).
 - A simple median (with the 2-source case averaged) is used. Weighting sources or a TWAP is out of scope.
 
+## Packages and releases
+
+| Package | What it is | npm |
+|---|---|---|
+| `@longtokit/stellar` | TypeScript SDK | [npmjs.com](https://www.npmjs.com/package/@longtokit/stellar) |
+| `@longtokit/stellar-cli` | `price-guard` command and skill for AI agents | [npmjs.com](https://www.npmjs.com/package/@longtokit/stellar-cli) |
+
+Install from npm. GitHub Packages has the same versions, but needs a GitHub token even to install. Changes are in [CHANGELOG.md](CHANGELOG.md) and on the [releases page](https://github.com/longtokit/longto-price-guard/releases).
+
+To release: raise the version of both packages, add a section to `CHANGELOG.md`, publish to npm, then push a tag such as `v0.1.5`. `.github/workflows/release.yml` does the rest.
+
 ## License
 
 [MIT](LICENSE). Copyright (c) 2026 LongToKit.

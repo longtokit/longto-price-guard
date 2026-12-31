@@ -187,6 +187,10 @@ export function AccountPage({ feed, rpcUrl, billing }: { feed: string; rpcUrl: s
               <div><dt>API keys</dt><dd>{Math.min(keys.length, info.plan.keys)} of {info.plan.keys}</dd></div>
               <div><dt>Incident history</dt><dd>{info.plan.incidentDays} {info.plan.incidentDays === 1 ? "day" : "days"}</dd></div>
             </dl>
+            <p className={c.scope}>
+              These numbers count calls made with the keys below. A key from <code>price-guard setup</code> belongs to the agent&apos;s
+              own wallet and is counted there: see <code>npx price-guard status</code>.
+            </p>
           </section>
           <QuotaNotice info={info} canBuy={!!billing} />
           <Keys keys={keys} plan={info.plan} feed={feed} call={authed} onChange={refresh} fresh={fresh} setFresh={setFresh} />

@@ -145,6 +145,7 @@ A treasury can also pay for the agent. Take `account` from `npx price-guard stat
 | Code | What to do |
 |---|---|
 | `NETWORK` | Give the sandbox network access, or check the URL |
+| The API keys page shows 0 calls | The agent uses a key of its own wallet. Compare `key.prefix` in the answer of `price` with the keys on the page. To count on your account, put a key from the page in `.env` |
 | `KEY_LIMIT` | `npx price-guard status`, then `revoke` a key that is not in use |
 | `RATE_LIMITED`, `QUOTA_EXCEEDED` | Wait, or choose a bigger plan |
 | `CHECKOUT_FAILED` | `npx price-guard fund` |

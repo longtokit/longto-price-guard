@@ -15,6 +15,7 @@ section.block { padding-top: 72px; }
 
 .summary { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 24px 64px; padding: 28px 32px; background: var(--bg); border: 1px solid var(--line); border-radius: 16px; }
 .summary.summary p { margin-top: 6px; color: var(--muted); }
+.summary .scope { grid-column: 1 / -1; font-size: 15px; }
 .summary dl { display: grid; grid-template-columns: 1fr 1fr; gap: 20px 40px; font-variant-numeric: tabular-nums; }
 .summary dt { font-size: 15px; color: var(--muted); }
 .summary dd { font-weight: 600; }

@@ -1,10 +1,11 @@
 {
   "name": "@longtokit/stellar-cli",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "Command line for AI agents: get an API key, buy a plan and read guarded prices on Stellar testnet.",
   "keywords": ["stellar", "soroban", "oracle", "price", "ai-agent", "agent-skill", "cli"],
   "license": "MIT",
   "author": "LongToKit",
+  "repository": { "type": "git", "url": "git+https://github.com/longtokit/longto-price-guard.git", "directory": "packages/cli" },
   "homepage": "https://stellar.longtokit.xyz/document/agents",
   "bugs": { "email": "use@longtokit.xyz" },
   "publishConfig": { "access": "public" },

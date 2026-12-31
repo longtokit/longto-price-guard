@@ -1,8 +1,9 @@
 {
   "name": "@longtokit/stellar",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "keywords": ["stellar", "soroban", "oracle", "price", "sep-40"],
   "author": "LongToKit",
+  "repository": { "type": "git", "url": "git+https://github.com/longtokit/longto-price-guard.git", "directory": "packages/sdk" },
   "homepage": "https://stellar.longtokit.xyz/document/sdk",
   "bugs": { "email": "use@longtokit.xyz" },
   "description": "TypeScript SDK for the Stellar Price Guard API on Stellar. No dependencies.",

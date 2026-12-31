@@ -46,7 +46,9 @@ class Problem extends Error {
 export interface Io { cwd: string; env: Record<string, string | undefined>; out(text: string): void; settleMs?: number }
 
 export async function main(argv: string[], io: Io): Promise<number> {
-  io = { ...io, env: { ...dotEnv(io.cwd), ...io.env } };
+  const file = dotEnv(io.cwd);
+  const fromFile = !io.env.LPG_STELLAR_KEY && !!file.LPG_STELLAR_KEY;
+  io = { ...io, env: { ...file, ...io.env } };
   const print = (x: object) => io.out(JSON.stringify(x, null, 2));
   let url = "";
   let reader: StellarPriceGuard | undefined;
@@ -70,12 +72,12 @@ export async function main(argv: string[], io: Io): Promise<number> {
       return command || o.help ? 0 : 2;
     }
     if (rest.length) throw new Problem(`Unexpected argument: ${rest[0]}`, "USAGE", "Run price-guard --help", 2);
-    const run = new Agent(io, o.url);
+    const run = new Agent(io, o.url, fromFile);
     url = run.url;
     switch (command) {
       case "setup": print(await run.setup(o.name ?? "agent")); return 0;
-      case "price": reader = run.guard(); print({ ok: true, ...(await reader.getPrice(arg ?? FEED)), ...quotaNote(reader) }); return 0;
-      case "check": reader = run.guard(); print({ ok: true, ...(await reader.check(arg ?? FEED)), ...quotaNote(reader) }); return 0;
+      case "price": reader = run.guard(); print({ ok: true, ...(await reader.getPrice(arg ?? FEED)), key: run.keyInUse(), ...quotaNote(reader) }); return 0;
+      case "check": reader = run.guard(); print({ ok: true, ...(await reader.check(arg ?? FEED)), key: run.keyInUse(), ...quotaNote(reader) }); return 0;
       case "status": print(await run.status()); return 0;
       case "plans": print({ ok: true, plans: await new StellarPriceGuardBilling({ baseUrl: run.url }).plans() }); return 0;
       case "buy": print(await run.buy(o)); return 0;
@@ -133,7 +135,7 @@ class Agent {
   private state: State | null;
   readonly url: string;
 
-  constructor(private readonly io: Io, url?: string) {
+  constructor(private readonly io: Io, url?: string, private readonly keyFromFile = false) {
     this.store = new Store(storeDir(io.cwd, io.env.PRICE_GUARD_HOME));
     this.state = this.store.read();
     this.url = (url ?? io.env.PRICE_GUARD_URL ?? this.state?.url ?? DEFAULT_BASE_URL).replace(/\/$/, "");
@@ -161,6 +163,13 @@ class Agent {
       account: me.publicKey(),
       signMessage: (m) => Buffer.from(me.signMessage(m)).toString("base64"),
     });
+  }
+
+  /** Which key a call uses. The prefix is the one shown on the API keys page; the rest stays secret. */
+  keyInUse() {
+    const env = this.io.env.LPG_STELLAR_KEY;
+    const value = env ?? this.state?.key?.value ?? "";
+    return { prefix: `${value.slice(0, 22)}…`, from: !env ? ".price-guard" : this.keyFromFile ? ".env" : "environment" };
   }
 
   guard() {
@@ -194,7 +203,10 @@ class Agent {
     const [info, keys] = [await account.info(), await account.keys()];
     return {
       ok: true, account: info.account, plan: info.plan.slug, expiresAt: iso(info.expiresAt), usage: info.usage,
-      keys: keys.map((k) => ({ id: k.id, name: k.name, inUse: k.id === this.state?.key?.id })),
+      keys: keys.map((k) => ({ id: k.id, name: k.name, inUse: this.io.env.LPG_STELLAR_KEY ? this.io.env.LPG_STELLAR_KEY.startsWith(k.prefix) : k.id === this.state?.key?.id })),
+      ...(this.io.env.LPG_STELLAR_KEY && !keys.some((k) => this.io.env.LPG_STELLAR_KEY!.startsWith(k.prefix))
+        ? { note: `price and check use another key, from ${this.keyInUse().from}. Its calls are counted on the account that created it, not on this one` }
+        : {}),
     };
   }
 

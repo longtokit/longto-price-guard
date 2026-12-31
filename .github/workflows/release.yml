@@ -1,0 +1,54 @@
+# Push a tag such as v0.1.5: tests, publishes both packages to GitHub Packages and creates the release.
+# npmjs.com is published by hand: npm publish -w @longtokit/stellar, then -w @longtokit/stellar-cli.
+name: Release
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+  packages: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      TAG: ${{ github.ref_name }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: The tag matches the versions and the changelog
+        run: bash scripts/release-notes.sh "$TAG" > /tmp/notes.md
+      - run: npm ci
+      - run: npm run build:packages
+      - run: npm run typecheck
+      - run: npm test
+      - name: Publish to GitHub Packages
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          echo '//npm.pkg.github.com/:_authToken=${NODE_AUTH_TOKEN}' >> ~/.npmrc
+          registry=https://npm.pkg.github.com
+          for name in @longtokit/stellar @longtokit/stellar-cli; do
+            # Already there: this is a second run of the same tag.
+            if npm view "$name@${TAG#v}" version --registry="$registry" 2>/dev/null | grep -q .; then
+              echo "$name ${TAG#v} is already published"
+            else
+              npm publish -w "$name" --registry="$registry"
+            fi
+          done
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          mkdir /tmp/files
+          npm pack -w @longtokit/stellar -w @longtokit/stellar-cli --pack-destination /tmp/files
+          if gh release view "$TAG" > /dev/null 2>&1; then
+            gh release edit "$TAG" --notes-file /tmp/notes.md
+            gh release upload "$TAG" /tmp/files/*.tgz --clobber
+          else
+            gh release create "$TAG" /tmp/files/*.tgz --verify-tag --title "Stellar Price Guard $TAG" --notes-file /tmp/notes.md
+          fi

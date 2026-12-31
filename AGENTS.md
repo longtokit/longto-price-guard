@@ -30,6 +30,9 @@ npm run dev              # http://localhost:3000
 - `deployments/testnet.json` – public contract IDs written by `scripts/setup.ts`.
 - `content/guide` – source of `/document`; register new pages in `lib/guide.ts`. Update it when the API, SDK or plans change. The programs in `examples.md` run in `tests/examples.test.ts`.
 
+## Release
+Both packages share one version. Raise both, add a `CHANGELOG.md` section, publish to npm (SDK first), then push the tag `v<version>`: `.github/workflows/release.yml` publishes to GitHub Packages and creates the release.
+
 ## Reading the guard as an agent
 `GET /api/stellar/check` returns `{ report: { status, median, readings[] } }`. Only act on a price when `status === "OK"`.
 With an API key: `GET /api/v1/stellar/price/EURUSD_LIVE` returns a price, or 409 when it is unsafe. Spec: `/openapi.stellar.json`.

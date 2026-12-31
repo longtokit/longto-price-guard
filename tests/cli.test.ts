@@ -82,6 +82,7 @@ test("agent loop: setup, price, refusal, limit, quote, pay", async (t) => {
   assert.deepEqual([first.exit, first.created, first.plan], [0, true, "free"]);
   assert.equal((await cli("setup")).created, false); // safe to repeat
   const p = await cli("price");
+  assert.deepEqual([p.key.from, p.key.prefix.length], [".price-guard", 23]);
   assert.deepEqual([p.exit, p.price, p.quota.remaining, p.notice], [0, "106000000000000", 4999, undefined]);
 
   s.status = "DIVERGENCE";
@@ -152,7 +153,11 @@ test("an API key in .env works without a setup, the empty template does not", as
   writeFileSync(join(other.cwd, ".env"), `LPG_STELLAR_KEY=${key.value}\n`);
   assert.equal((await other.cli("price")).code, "INVALID_API_KEY"); // it is sent, and belongs to the other server
   writeFileSync(join(cwd, ".env"), `LPG_STELLAR_KEY=${key.value}\n`);
-  assert.equal((await cli("price")).ok, true);
+  const p = await cli("price");
+  assert.deepEqual([p.ok, p.key], [true, { prefix: `${key.value.slice(0, 22)}…`, from: ".env" }]);
+  assert.equal((await cli("status")).note, undefined);
+  writeFileSync(join(cwd, ".env"), `LPG_STELLAR_KEY=lpg_stellar_test_of_someone_else\n`);
+  assert.match((await cli("status")).note, /another key, from \.env/);
 });
 
 test("a server that is down is named in the error", async (t) => {
