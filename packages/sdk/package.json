@@ -1,0 +1,19 @@
+{
+  "name": "@longtokit/stellar",
+  "version": "0.1.4",
+  "keywords": ["stellar", "soroban", "oracle", "price", "sep-40"],
+  "author": "LongToKit",
+  "homepage": "https://stellar.longtokit.xyz/document/sdk",
+  "bugs": { "email": "use@longtokit.xyz" },
+  "description": "TypeScript SDK for the Stellar Price Guard API on Stellar. No dependencies.",
+  "license": "MIT",
+  "publishConfig": { "access": "public" },
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "exports": { ".": { "types": "./dist/index.d.ts", "default": "./dist/index.js" } },
+  "sideEffects": false,
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": { "build": "tsc -p tsconfig.json", "prepack": "npm run build" },
+  "engines": { "node": ">=20" }
+}

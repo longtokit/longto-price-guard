@@ -1,0 +1,175 @@
+{
+  "at": "2026-12-30T22:27:18.995Z",
+  "steps": [
+    {
+      "scenario": "healthy",
+      "guard": "OK",
+      "median": 1.06007862390879,
+      "readings": [
+        {
+          "label": "Chainlink EURC/USD (testnet)",
+          "status": "OK",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Reflector FX (testnet)",
+          "status": "OK",
+          "price": 1.06007950808106
+        },
+        {
+          "label": "Mock oracle A (14 dec)",
+          "status": "OK",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Mock oracle B (7 dec)",
+          "status": "OK",
+          "price": 1.0611378
+        }
+      ],
+      "vault": "opened: max borrow 530.0393119 at 1.06007862390879",
+      "txs": [
+        {
+          "label": "mock A set_price",
+          "hash": "f72a4145ca078a6c9f04c2f459620229e8b11eab537b44f103f3c06145007eb3",
+          "url": "https://stellar.expert/explorer/testnet/tx/f72a4145ca078a6c9f04c2f459620229e8b11eab537b44f103f3c06145007eb3"
+        },
+        {
+          "label": "mock B set_price",
+          "hash": "1711e4c05935a1acdc7c5c0d50ad830d8e8c630e9f31968c01e601c2d3f995f9",
+          "url": "https://stellar.expert/explorer/testnet/tx/1711e4c05935a1acdc7c5c0d50ad830d8e8c630e9f31968c01e601c2d3f995f9"
+        },
+        {
+          "label": "vault.open",
+          "hash": "62f88c3eb93c022f88acd629d118625d8a3cd52284764ee05ed71f149e6e00ac",
+          "url": "https://stellar.expert/explorer/testnet/tx/62f88c3eb93c022f88acd629d118625d8a3cd52284764ee05ed71f149e6e00ac"
+        }
+      ]
+    },
+    {
+      "scenario": "manipulated",
+      "guard": "DIVERGENCE",
+      "median": 1.06007862390879,
+      "readings": [
+        {
+          "label": "Chainlink EURC/USD (testnet)",
+          "status": "OK",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Reflector FX (testnet)",
+          "status": "OK",
+          "price": 1.06007950808106
+        },
+        {
+          "label": "Mock oracle A (14 dec)",
+          "status": "OK",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Mock oracle B (7 dec)",
+          "status": "OUTLIER",
+          "price": 1.3250972
+        }
+      ],
+      "vault": "refused (#13): Blocked: oracles disagree (possible manipulation)",
+      "txs": [
+        {
+          "label": "mock A set_price",
+          "hash": "b8c6ca3f4f0bceb73e4bab214229d3f14cb6917b6c8a31f1d2d1b3109f60ec9b",
+          "url": "https://stellar.expert/explorer/testnet/tx/b8c6ca3f4f0bceb73e4bab214229d3f14cb6917b6c8a31f1d2d1b3109f60ec9b"
+        },
+        {
+          "label": "mock B set_price",
+          "hash": "3abb8e63151c61173efe67956c73334f74141cbad9b1d07260c75fe468273b18",
+          "url": "https://stellar.expert/explorer/testnet/tx/3abb8e63151c61173efe67956c73334f74141cbad9b1d07260c75fe468273b18"
+        }
+      ]
+    },
+    {
+      "scenario": "stale",
+      "guard": "NOT_ENOUGH_FRESH_SOURCES",
+      "median": 1.06007862390879,
+      "readings": [
+        {
+          "label": "Chainlink EURC/USD (testnet)",
+          "status": "OK",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Reflector FX (testnet)",
+          "status": "OK",
+          "price": 1.06007950808106
+        },
+        {
+          "label": "Mock oracle A (14 dec)",
+          "status": "STALE",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Mock oracle B (7 dec)",
+          "status": "STALE",
+          "price": 1.0600777
+        }
+      ],
+      "vault": "refused (#12): Blocked: prices are stale (not enough fresh oracles)",
+      "txs": [
+        {
+          "label": "mock A set_price",
+          "hash": "a3d9d70626836114b282fcbeeae92bc627e830a6df491c2abdd3ad938a9424cb",
+          "url": "https://stellar.expert/explorer/testnet/tx/a3d9d70626836114b282fcbeeae92bc627e830a6df491c2abdd3ad938a9424cb"
+        },
+        {
+          "label": "mock B set_price",
+          "hash": "6564ec4c11cd46bba9ccf37ef6e889316fe75ac4b88c27e1ba408a39b7466de9",
+          "url": "https://stellar.expert/explorer/testnet/tx/6564ec4c11cd46bba9ccf37ef6e889316fe75ac4b88c27e1ba408a39b7466de9"
+        }
+      ]
+    },
+    {
+      "scenario": "healthy",
+      "guard": "OK",
+      "median": 1.06007862390879,
+      "readings": [
+        {
+          "label": "Chainlink EURC/USD (testnet)",
+          "status": "OK",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Reflector FX (testnet)",
+          "status": "OK",
+          "price": 1.06007950808106
+        },
+        {
+          "label": "Mock oracle A (14 dec)",
+          "status": "OK",
+          "price": 1.06007773973653
+        },
+        {
+          "label": "Mock oracle B (7 dec)",
+          "status": "OK",
+          "price": 1.0611378
+        }
+      ],
+      "vault": "opened: max borrow 530.0393119 at 1.06007862390879",
+      "txs": [
+        {
+          "label": "mock A set_price",
+          "hash": "1cb7a6629ceb32377e09e92bcbaf4a8612a1911556ff393bc26fe4ca53a2de9d",
+          "url": "https://stellar.expert/explorer/testnet/tx/1cb7a6629ceb32377e09e92bcbaf4a8612a1911556ff393bc26fe4ca53a2de9d"
+        },
+        {
+          "label": "mock B set_price",
+          "hash": "eeaf3aa6ffdeae7f114ea992f108c5eb3b20426966c7d13bf2c5dc2610a99a6a",
+          "url": "https://stellar.expert/explorer/testnet/tx/eeaf3aa6ffdeae7f114ea992f108c5eb3b20426966c7d13bf2c5dc2610a99a6a"
+        },
+        {
+          "label": "vault.open",
+          "hash": "e5958c2fe59a53ff303bda3b293514a2919cb9a2fa84797753903f587d0ce7e2",
+          "url": "https://stellar.expert/explorer/testnet/tx/e5958c2fe59a53ff303bda3b293514a2919cb9a2fa84797753903f587d0ce7e2"
+        }
+      ]
+    }
+  ]
+}

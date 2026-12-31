@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sổ tay thương hiệu Stellar Price Guard</title>
+<link rel="icon" href="icon/favicon.svg">
+<style>
+  :root { --ink:#14171f; --muted:#5d6573; --line:#e3e6eb; --paper:#f6f7f9; }
+  * { box-sizing: border-box; }
+  body { margin: 0; color: var(--ink); font: 17px/1.6 system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { width: min(1080px, 100% - 40px); margin: 0 auto; padding: 56px 0 96px; }
+  h1 { margin: 40px 0 16px; font-size: clamp(36px, 6vw, 68px); line-height: 1.04; letter-spacing: -.035em; max-width: 14ch; }
+  h2 { margin: 80px 0 12px; font-size: 32px; line-height: 1.15; letter-spacing: -.025em; }
+  p { max-width: 66ch; margin: 0 0 16px; }
+  .muted { color: var(--muted); }
+  .grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); margin: 24px 0; }
+  figure { margin: 0; }
+  .box { display: grid; place-items: center; min-height: 190px; padding: 28px; border: 1px solid var(--line); }
+  .box.dark { background: var(--ink); border-color: var(--ink); }
+  .box img { max-width: 100%; }
+  figcaption { padding-top: 8px; font-size: 15px; color: var(--muted); }
+  .flow { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 24px; max-width: 720px; margin: 28px 0; }
+  .flow span:first-child { text-align: right; }
+  .swatch { height: 96px; border: 1px solid var(--line); }
+  table { width: 100%; border-collapse: collapse; margin: 20px 0; }
+  th, td { padding: 11px 16px 11px 0; border-top: 1px solid var(--line); text-align: left; vertical-align: top; }
+  th { border-top: 0; font-size: 15px; font-weight: 500; color: var(--muted); }
+  code { font: 14px ui-monospace, Menlo, monospace; }
+  .clear { background: repeating-linear-gradient(45deg, #dff2e8 0 6px, #fff 6px 12px); padding: 16px; display: inline-block; }
+  .clear img { display: block; background: #fff; }
+  .scroll { overflow-x: auto; }
+  .wrong img { opacity: .95; }
+</style>
+</head>
+<body>
+<main>
+  <img src="logo/logo-color.svg" alt="Stellar Price Guard" height="44">
+  <h1>Nhiều nguồn vào, một giá ra.</h1>
+  <p>Logo vẽ lại đúng việc sản phẩm làm. Ba vạch bên trái là các oracle. Khối đứng là guard. Vạch bên phải là một mức giá mà các oracle cùng đồng ý.</p>
+  <div class="flow"><span>Các oracle đi vào</span><img src="logo/mark-color.svg" alt="" width="150"><span>Một giá đi ra</span></div>
+
+  <h2>Hai trạng thái</h2>
+  <p>Khi guard từ chối, khối chuyển sang đỏ và không có vạch nào đi ra. Chỉ dùng bản này khi nói về việc từ chối giá, không dùng làm logo chung.</p>
+  <div class="grid">
+    <figure><div class="box"><img src="logo/mark-color.svg" alt="" width="110"></div><figcaption>Chấp nhận, đồng thời là biểu tượng chính</figcaption></figure>
+    <figure><div class="box"><img src="logo/mark-refused.svg" alt="" width="110"></div><figcaption>Từ chối</figcaption></figure>
+    <figure><div class="box dark"><img src="logo/mark-refused-on-dark.svg" alt="" width="110"></div><figcaption>Từ chối, trên nền tối</figcaption></figure>
+  </div>
+
+  <h2>Các phiên bản logo</h2>
+  <div class="grid">
+    <figure><div class="box"><img src="logo/logo-color.svg" alt="" width="300"></div><figcaption>Bản ngang, dùng mặc định</figcaption></figure>
+    <figure><div class="box dark"><img src="logo/logo-on-dark.svg" alt="" width="300"></div><figcaption>Trên nền tối</figcaption></figure>
+    <figure><div class="box"><img src="logo/logo-stacked-color.svg" alt="" width="220"></div><figcaption>Bản hai dòng, cho khung hẹp</figcaption></figure>
+    <figure><div class="box"><img src="logo/logo-black.svg" alt="" width="300"></div><figcaption>Một màu, cho in ấn và con dấu</figcaption></figure>
+    <figure><div class="box"><img src="icon/app-icon-rounded.svg" alt="" width="110"></div><figcaption>Biểu tượng ứng dụng, ảnh đại diện</figcaption></figure>
+    <figure><div class="box"><span><img src="icon/favicon.svg" alt="" width="64"> &nbsp; <img src="icon/favicon.svg" alt="" width="32"> &nbsp; <img src="icon/favicon.svg" alt="" width="16"></span></div><figcaption>Favicon ở 64, 32 và 16 px</figcaption></figure>
+  </div>
+
+  <h2>Khoảng trống và cỡ nhỏ nhất</h2>
+  <p>Chừa quanh logo một khoảng ít nhất bằng bề rộng khối đứng, tức một phần tư chiều cao logo.</p>
+  <div class="clear"><img src="logo/logo-color.svg" alt="" height="64"></div>
+  <table>
+    <tr><th>Bản</th><th>Màn hình</th><th>In</th></tr>
+    <tr><td>Logo ngang</td><td>Cao từ 20 px</td><td>Cao từ 5 mm</td></tr>
+    <tr><td>Biểu tượng</td><td>16 px. Nên dùng 16, 32, 48 hoặc 64 để cạnh luôn sắc</td><td>4 mm</td></tr>
+  </table>
+
+  <h2>Màu</h2>
+  <div class="grid">
+    <figure><div class="swatch" style="background:#14171f"></div><figcaption>Ink <code>#14171F</code><br>Chữ, các vạch, nền tối</figcaption></figure>
+    <figure><div class="swatch" style="background:#0f7b4b"></div><figcaption>Green <code>#0F7B4B</code><br>Guard, trạng thái chấp nhận</figcaption></figure>
+    <figure><div class="swatch" style="background:#6fd3a2"></div><figcaption>Mint <code>#6FD3A2</code><br>Thay Green trên nền tối</figcaption></figure>
+    <figure><div class="swatch" style="background:#b42318"></div><figcaption>Red <code>#B42318</code><br>Chỉ dùng khi giá bị từ chối</figcaption></figure>
+    <figure><div class="swatch" style="background:#ff8a7a"></div><figcaption>Coral <code>#FF8A7A</code><br>Thay Red trên nền tối</figcaption></figure>
+    <figure><div class="swatch" style="background:#f6f7f9"></div><figcaption>Paper <code>#F6F7F9</code><br>Nền khung nội dung</figcaption></figure>
+  </div>
+  <p>Xanh và đỏ mang nghĩa trong sản phẩm: chấp nhận và từ chối. Vì vậy đừng dùng chúng chỉ để trang trí.</p>
+
+  <h2>Chữ</h2>
+  <p>Chữ trong logo là <strong>Familjen Grotesk Bold</strong> (giấy phép OFL, có trên Google Fonts), đã chuyển thành nét vẽ nên không cần cài font. Dùng font này cho tiêu đề trên ảnh và slide. Trang web tiếp tục dùng font hệ thống để tải nhanh.</p>
+  <p>Câu chính: <strong>Check the price before you use it.</strong></p>
+
+  <h2>Không nên</h2>
+  <ul>
+    <li>Đổi màu khối đứng sang màu khác ngoài bảng màu trên.</li>
+    <li>Bỏ bớt vạch, xoay, nghiêng, thêm bóng hoặc viền.</li>
+    <li>Đặt bản màu trên ảnh hoặc nền rối. Khi đó dùng bản trắng hoặc đen.</li>
+    <li>Ghép với logo của Stellar như thể hai bên là một. Khi cần nhắc tới, viết "built on Stellar" bằng chữ.</li>
+    <li>Gõ lại tên bằng font khác thay cho logo.</li>
+  </ul>
+
+  <h2>Cần gì, lấy tệp nào</h2>
+  <div class="scroll"><table>
+    <tr><th>Dùng cho</th><th>Tệp</th></tr>
+    <tr><td>Website, tài liệu, README</td><td><code>logo/logo-color.svg</code></td></tr>
+    <tr><td>Slide, Word, nơi không nhận SVG</td><td><code>logo/logo-color.png</code>, <code>logo/logo-on-dark.png</code></td></tr>
+    <tr><td>Ảnh đại diện GitHub, npm, X, Discord</td><td><code>icon/avatar-1024.png</code></td></tr>
+    <tr><td>Ảnh bìa X</td><td><code>social/x-header-1500x500.png</code></td></tr>
+    <tr><td>Social preview trên GitHub</td><td><code>social/github-1280x640.png</code></td></tr>
+    <tr><td>Ảnh khi chia sẻ link</td><td><code>social/og-1200x630.png</code></td></tr>
+    <tr><td>Biến màu CSS</td><td><code>tokens.css</code></td></tr>
+  </table></div>
+  <img src="social/x-header-1500x500.png" alt="Ảnh bìa X" style="width:100%;border:1px solid #e3e6eb;margin-top:16px">
+</main>
+</body>
+</html>

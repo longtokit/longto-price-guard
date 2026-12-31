@@ -1,0 +1,41 @@
+{
+  "network": "testnet",
+  "rpcUrl": "https://soroban-testnet.stellar.org",
+  "feed": "EURUSD",
+  "asset": "EUR",
+  "guard": "CBSBQOB6FCAWBZHLAWIAVRFYJWJLDDBX2Q2TYE5CCEXLLB2RBQVM76E4",
+  "vault": "CB3LMSC3MVZLPU74E5NDVHUZCTTVJOK2YFVRDG564ECEDWDVPNEZYT6C",
+  "mockA": "CDMDTQNNCJMPYUKJZZVXHIUQH6LUGD2PNJS6AB6WBDRY3KSZRO7CHBUZ",
+  "mockB": "CDRT4RQ4PG3VLPNXH7XXZ6BSAIXHKFBRQJZMOSF62MEMXSZ7P3HHN5DI",
+  "reflector": "CCSSOHTBL3LEWUCBBEB5NJFC2OKFRC74OWEIJIZLRJBGAAU4VMU5NV4W",
+  "chainlinkAdapter": "CA2MIJK5RXBIJEWNYS7E7PG4633UHKC7CJWVXSWWXINGUT7G3W4ACI2N",
+  "chainlinkProxy": "CBUF6IADAWPWIDWRTHJNINKXHG2UTIQ6TU2F2HRAXWAI7OT3KJPKK6O4",
+  "chainlinkFeedName": "EURC/USD",
+  "chainlinkDataId": "01962615c3000332000000000000000000000000000000000000000000000000",
+  "chainlinkMaxAgeSecs": 90000,
+  "extraSources": [],
+  "demoPublic": "GBU7S7SMPMLWQTZHBALPWFIQLOSBLQ3AAYAH3BRLDRPD3D5TTLPX73QO",
+  "maxAgeSecs": 900,
+  "maxDeviationBps": 200,
+  "minSources": 3,
+  "ltvBps": 5000,
+  "deployedAt": "2026-12-29T04:22:05.275Z",
+  "live": {
+    "feed": "EURUSD_LIVE",
+    "minSources": 2,
+    "maxDeviationBps": 100
+  },
+  "feedTxs": [
+    {
+      "feed": "EURUSD",
+      "sources": 4,
+      "hash": "deca6af309fc18da73e679d2c0185d455eaf2775ba373c86a0051f64137f09e3"
+    },
+    {
+      "feed": "EURUSD_LIVE",
+      "sources": 2,
+      "hash": "e0e1ce1bca2d32092eab46781f84eab93b4dc1801a9247ec3fa5bce7b8a5a587"
+    }
+  ],
+  "feedsUpdatedAt": "2026-12-30T22:26:28.294Z"
+}

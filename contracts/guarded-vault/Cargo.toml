@@ -1,0 +1,17 @@
+[package]
+name = "guarded_vault"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+doctest = false
+
+[dependencies]
+soroban-sdk = { workspace = true }
+
+[dev-dependencies]
+mock_oracle = { path = "../mock-oracle" }
+price_guard = { path = "../price-guard" }
+soroban-sdk = { workspace = true, features = ["testutils"] }

@@ -1,0 +1,7 @@
+contracts/
+.agents/
+.claude/
+.price-guard/
+.data/
+.env*
+!.env.example

@@ -1,0 +1,41 @@
+/* Docs layout and article text. The doubled .doc.doc outranks the margin resets in app/_site/site.module.css. */
+.doc { display: grid; grid-template-columns: 220px minmax(0, 720px); gap: 0 72px; width: min(1120px, 100% - 40px); margin-inline: auto; padding: 32px 0 88px; align-items: start; }
+.doc-nav { position: sticky; top: 96px; max-height: calc(100vh - 112px); overflow-y: auto; display: grid; gap: 24px; font-size: 16px; }
+.doc-menu { display: none; }
+.doc.doc .doc-nav p { margin: 0 0 4px; font-weight: 600; }
+.doc.doc .doc-nav a { display: block; padding: 5px 0 5px 14px; border-left: 2px solid var(--line); color: var(--muted); text-decoration: none; }
+.doc.doc .doc-nav a:hover { color: var(--ink); }
+.doc.doc .doc-nav a[aria-current] { border-color: var(--ok); color: var(--ink); font-weight: 550; }
+.doc.doc .doc-nav a:focus-visible { outline-offset: -3px; }
+
+.doc article { line-height: 1.65; }
+.doc.doc article :is(p, ul, ol, pre) { margin: 16px 0; }
+.doc.doc article ul { padding-left: 22px; list-style: disc; }
+.doc.doc article ol { padding-left: 24px; list-style: decimal; }
+.doc.doc article li { margin: 6px 0; }
+.doc.doc article h1 { margin: 0 0 20px; font-size: clamp(36px, 4.6vw, 54px); line-height: 1.05; font-weight: 680; letter-spacing: -.04em; }
+.doc.doc article h1 + p { font-size: 20px; line-height: 1.5; color: var(--muted); }
+.doc.doc article h2 { margin: 52px 0 12px; font-size: 28px; line-height: 1.2; }
+.doc.doc article h3 { margin: 32px 0 8px; }
+.doc article :is(h2, h3) { scroll-margin-top: 96px; }
+.doc article :not(pre) > code { background: var(--bg); border: 1px solid var(--line); border-radius: 4px; padding: 1px 5px; font-size: 14px; overflow-wrap: anywhere; }
+.doc article pre { background: var(--ink); color: #fff; border-radius: 8px; padding: 18px 20px; overflow-x: auto; line-height: 1.6; }
+.doc article pre code { font-size: 14px; }
+.doc.doc article .code { margin: 16px 0; border-radius: 8px; background: var(--ink); }
+.doc.doc article .code pre { margin: 0; padding-top: 4px; }
+.doc.doc article .code button { display: block; margin-left: auto; min-height: 36px; padding: 4px 16px; border: 0; background: none; color: #c9ced8; font-size: 14px; }
+.doc.doc article .code button:hover { color: #fff; }
+.doc.doc article .code button:focus-visible { outline: 2px solid #fff; outline-offset: -4px; }
+.doc article .scroll { overflow-x: auto; margin: 20px 0; }
+.doc article table { font-size: 16px; line-height: 1.5; }
+.doc article :is(td, th) { padding: 12px 16px 12px 0; }
+.doc article th { font-size: 15px; white-space: nowrap; }
+.doc-foot { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line); }
+
+@media (max-width: 860px) {
+  .doc { grid-template-columns: minmax(0, 1fr); padding: 8px 0 56px; }
+  .doc > .doc-nav { display: none; }
+  .doc-menu { display: block; margin-bottom: 32px; border-block: 1px solid var(--line); }
+  .doc-menu summary { padding: 12px 0; font-weight: 550; cursor: pointer; }
+  .doc-menu .doc-nav { position: static; max-height: none; padding: 8px 0 20px; }
+}

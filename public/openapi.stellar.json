@@ -1,0 +1,1359 @@
+{
+ "openapi": "3.1.0",
+ "info": {
+  "title": "Stellar Price Guard API",
+  "version": "1.0.0",
+  "description": "Guarded multi-oracle prices on Stellar testnet."
+ },
+ "servers": [
+  {
+   "url": "https://stellar.longtokit.xyz/api/v1/stellar",
+   "description": "Hosted"
+  },
+  {
+   "url": "/api/v1/stellar",
+   "description": "This server"
+  }
+ ],
+ "paths": {
+  "/plans": {
+   "get": {
+    "summary": "List plans",
+    "responses": {
+     "200": {
+      "description": "Plans",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "plans": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Plan"
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    },
+    "security": []
+   }
+  },
+  "/checkout": {
+   "post": {
+    "summary": "Build an unsigned subscribe transaction",
+    "responses": {
+     "200": {
+      "description": "Sign with the payer and submit to Stellar",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "xdr": {
+           "type": "string"
+          },
+          "contract": {
+           "type": "string"
+          },
+          "token": {
+           "type": "string"
+          },
+          "plan": {
+           "type": "string"
+          },
+          "periods": {
+           "type": "integer"
+          },
+          "total": {
+           "type": "number"
+          },
+          "needsAccountSignature": {
+           "type": "boolean",
+           "description": "True when the account is on another active plan, so its own signature is needed as well"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid input",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "422": {
+      "description": "Rejected in simulation",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Billing not deployed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "payer": {
+          "type": "string"
+         },
+         "account": {
+          "type": "string",
+          "description": "Defaults to payer"
+         },
+         "plan": {
+          "enum": [
+           "developer",
+           "team",
+           "enterprise"
+          ]
+         },
+         "periods": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 12,
+          "default": 1
+         }
+        },
+        "required": [
+         "payer",
+         "plan"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/challenge": {
+   "post": {
+    "summary": "Get a login message",
+    "responses": {
+     "200": {
+      "description": "Sign it with SEP-53 within 5 minutes",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "message": {
+           "type": "string"
+          },
+          "expiresAt": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "Invalid account",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "account": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "account"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/auth/login": {
+   "post": {
+    "summary": "Exchange the signed message for a 1 hour session",
+    "responses": {
+     "200": {
+      "description": "Session",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "token": {
+           "type": "string"
+          },
+          "expiresAt": {
+           "type": "integer"
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Invalid, expired or used",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "account": {
+          "type": "string"
+         },
+         "message": {
+          "type": "string"
+         },
+         "signature": {
+          "type": "string",
+          "description": "base64"
+         }
+        },
+        "required": [
+         "account",
+         "message",
+         "signature"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/account": {
+   "get": {
+    "summary": "Plan, expiry and usage",
+    "responses": {
+     "200": {
+      "description": "Account",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "account": {
+           "type": "string"
+          },
+          "plan": {
+           "$ref": "#/components/schemas/Plan"
+          },
+          "expiresAt": {
+           "type": [
+            "integer",
+            "null"
+           ]
+          },
+          "usage": {
+           "type": "object",
+           "properties": {
+            "month": {
+             "type": "string"
+            },
+            "calls": {
+             "type": "integer",
+             "description": "Every call that counts toward the limit"
+            },
+            "succeeded": {
+             "type": "integer",
+             "description": "Calls that returned data"
+            },
+            "refused": {
+             "type": "integer",
+             "description": "Price calls that the guard refused with 409"
+            },
+            "limit": {
+             "type": "integer"
+            },
+            "resetAt": {
+             "type": "integer",
+             "description": "Unix time when the count starts again"
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Session missing or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   }
+  },
+  "/keys": {
+   "get": {
+    "summary": "List API keys",
+    "responses": {
+     "200": {
+      "description": "Keys",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "keys": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Key"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Session missing or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "Create an API key; `key` is shown once",
+    "responses": {
+     "201": {
+      "description": "Created",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Key"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "key": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Session missing or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Plan limit reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "name": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "name"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/keys/{id}": {
+   "delete": {
+    "summary": "Revoke an API key",
+    "responses": {
+     "200": {
+      "description": "Revoked",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Session missing or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No such key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/webhooks": {
+   "get": {
+    "summary": "List webhooks",
+    "responses": {
+     "200": {
+      "description": "Webhooks",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "webhooks": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Webhook"
+           }
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Session missing or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ]
+   },
+   "post": {
+    "summary": "Create a webhook; `secret` is shown once",
+    "responses": {
+     "201": {
+      "description": "Created",
+      "content": {
+       "application/json": {
+        "schema": {
+         "allOf": [
+          {
+           "$ref": "#/components/schemas/Webhook"
+          },
+          {
+           "type": "object",
+           "properties": {
+            "secret": {
+             "type": "string"
+            }
+           }
+          }
+         ]
+        }
+       }
+      }
+     },
+     "400": {
+      "description": "URL is not public https",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Session missing or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Paid plan needed or limit reached",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "requestBody": {
+     "required": true,
+     "content": {
+      "application/json": {
+       "schema": {
+        "type": "object",
+        "properties": {
+         "url": {
+          "type": "string"
+         }
+        },
+        "required": [
+         "url"
+        ]
+       }
+      }
+     }
+    }
+   }
+  },
+  "/webhooks/{id}": {
+   "delete": {
+    "summary": "Delete a webhook",
+    "responses": {
+     "200": {
+      "description": "Deleted",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "ok": {
+           "type": "boolean"
+          }
+         }
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Session missing or expired",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "404": {
+      "description": "No such webhook",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "session": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "id",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/price/{feed}": {
+   "get": {
+    "summary": "Safe price",
+    "responses": {
+     "200": {
+      "description": "The guard accepted the price",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Price"
+        }
+       }
+      },
+      "headers": {
+       "X-Quota-Limit": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls per month of the plan"
+       },
+       "X-Quota-Remaining": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls left this month, after this one"
+       },
+       "X-Quota-Reset": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Unix time when the count starts again"
+       }
+      }
+     },
+     "409": {
+      "description": "Unsafe: DIVERGENCE or NOT_ENOUGH_FRESH_SOURCES. No price is returned.",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "headers": {
+       "X-Quota-Limit": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls per month of the plan"
+       },
+       "X-Quota-Remaining": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls left this month, after this one"
+       },
+       "X-Quota-Reset": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Unix time when the count starts again"
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown feed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or unknown API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Key is above the plan limit",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Rate limit or monthly quota",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Stellar could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "headers": {
+       "X-Quota-Limit": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls per month of the plan"
+       },
+       "X-Quota-Remaining": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls left this month, after this one"
+       },
+       "X-Quota-Reset": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Unix time when the count starts again"
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiKey": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "feed",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/check/{feed}": {
+   "get": {
+    "summary": "Full report per oracle",
+    "responses": {
+     "200": {
+      "description": "Report, also when unsafe",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Report"
+        }
+       }
+      },
+      "headers": {
+       "X-Quota-Limit": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls per month of the plan"
+       },
+       "X-Quota-Remaining": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls left this month, after this one"
+       },
+       "X-Quota-Reset": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Unix time when the count starts again"
+       }
+      }
+     },
+     "404": {
+      "description": "Unknown feed",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or unknown API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Key is above the plan limit",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Rate limit or monthly quota",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Stellar could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "headers": {
+       "X-Quota-Limit": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls per month of the plan"
+       },
+       "X-Quota-Remaining": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls left this month, after this one"
+       },
+       "X-Quota-Reset": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Unix time when the count starts again"
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiKey": []
+     }
+    ],
+    "parameters": [
+     {
+      "name": "feed",
+      "in": "path",
+      "required": true,
+      "schema": {
+       "type": "string"
+      }
+     }
+    ]
+   }
+  },
+  "/incidents": {
+   "get": {
+    "summary": "Guard status changes, newest first (max 100)",
+    "responses": {
+     "200": {
+      "description": "Incidents",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "incidents": {
+           "type": "array",
+           "items": {
+            "$ref": "#/components/schemas/Incident"
+           }
+          }
+         }
+        }
+       }
+      },
+      "headers": {
+       "X-Quota-Limit": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls per month of the plan"
+       },
+       "X-Quota-Remaining": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls left this month, after this one"
+       },
+       "X-Quota-Reset": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Unix time when the count starts again"
+       }
+      }
+     },
+     "401": {
+      "description": "Missing or unknown API key",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "402": {
+      "description": "Key is above the plan limit",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "429": {
+      "description": "Rate limit or monthly quota",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      }
+     },
+     "503": {
+      "description": "Stellar could not be read",
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/Error"
+        }
+       }
+      },
+      "headers": {
+       "X-Quota-Limit": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls per month of the plan"
+       },
+       "X-Quota-Remaining": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Calls left this month, after this one"
+       },
+       "X-Quota-Reset": {
+        "schema": {
+         "type": "integer"
+        },
+        "description": "Unix time when the count starts again"
+       }
+      }
+     }
+    },
+    "security": [
+     {
+      "apiKey": []
+     }
+    ]
+   }
+  },
+  "/feeds": {
+   "get": {
+    "summary": "List feeds",
+    "security": [],
+    "responses": {
+     "200": {
+      "description": "`live` feeds use real oracles only",
+      "content": {
+       "application/json": {
+        "schema": {
+         "type": "object",
+         "properties": {
+          "feeds": {
+           "type": "array",
+           "items": {
+            "type": "object",
+            "properties": {
+             "feed": {
+              "type": "string"
+             },
+             "live": {
+              "type": "boolean"
+             }
+            }
+           }
+          }
+         }
+        }
+       }
+      }
+     }
+    }
+   }
+  }
+ },
+ "components": {
+  "securitySchemes": {
+   "apiKey": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "lpg_stellar_test_..."
+   },
+   "session": {
+    "type": "http",
+    "scheme": "bearer",
+    "description": "Token from /auth/login"
+   }
+  },
+  "schemas": {
+   "Error": {
+    "type": "object",
+    "properties": {
+     "error": {
+      "type": "object",
+      "properties": {
+       "code": {
+        "type": "string"
+       },
+       "message": {
+        "type": "string"
+       }
+      },
+      "required": [
+       "code",
+       "message"
+      ]
+     }
+    }
+   },
+   "Plan": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "slug": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "audience": {
+      "type": "string"
+     },
+     "price": {
+      "type": "number"
+     },
+     "keys": {
+      "type": "integer"
+     },
+     "callsPerMonth": {
+      "type": "integer"
+     },
+     "callsPerMinute": {
+      "type": "integer"
+     },
+     "webhooks": {
+      "type": "integer"
+     },
+     "incidentDays": {
+      "type": "integer"
+     }
+    }
+   },
+   "Key": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "account": {
+      "type": "string"
+     },
+     "name": {
+      "type": "string"
+     },
+     "prefix": {
+      "type": "string"
+     },
+     "created_at": {
+      "type": "integer"
+     }
+    }
+   },
+   "Webhook": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "string"
+     },
+     "account": {
+      "type": "string"
+     },
+     "url": {
+      "type": "string"
+     },
+     "created_at": {
+      "type": "integer"
+     }
+    }
+   },
+   "Price": {
+    "type": "object",
+    "properties": {
+     "feed": {
+      "type": "string"
+     },
+     "price": {
+      "type": "string",
+      "description": "Integer scaled by 10^decimals"
+     },
+     "decimals": {
+      "type": "integer"
+     },
+     "priceFloat": {
+      "type": "number"
+     },
+     "sourcesUsed": {
+      "type": "integer"
+     },
+     "oldestReadingAt": {
+      "type": "integer"
+     },
+     "checkedAt": {
+      "type": "integer"
+     }
+    }
+   },
+   "Report": {
+    "type": "object",
+    "properties": {
+     "feed": {
+      "type": "string"
+     },
+     "status": {
+      "enum": [
+       "OK",
+       "NOT_ENOUGH_FRESH_SOURCES",
+       "DIVERGENCE"
+      ]
+     },
+     "median": {
+      "type": [
+       "number",
+       "null"
+      ]
+     },
+     "medianRaw": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "freshCount": {
+      "type": "integer"
+     },
+     "minSources": {
+      "type": "integer"
+     },
+     "maxAgeSecs": {
+      "type": "integer"
+     },
+     "maxDeviationBps": {
+      "type": "integer"
+     },
+     "checkedAt": {
+      "type": "integer"
+     },
+     "readings": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "properties": {
+        "oracle": {
+         "type": "string"
+        },
+        "label": {
+         "type": "string"
+        },
+        "status": {
+         "enum": [
+          "OK",
+          "STALE",
+          "MISSING",
+          "INVALID",
+          "OUTLIER"
+         ]
+        },
+        "price": {
+         "type": [
+          "number",
+          "null"
+         ]
+        },
+        "timestamp": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "ageSecs": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        },
+        "deviationBps": {
+         "type": [
+          "integer",
+          "null"
+         ]
+        }
+       }
+      }
+     }
+    }
+   },
+   "Incident": {
+    "type": "object",
+    "properties": {
+     "id": {
+      "type": "integer"
+     },
+     "feed": {
+      "type": "string"
+     },
+     "status": {
+      "type": "string"
+     },
+     "previous": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "median": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "at": {
+      "type": "integer"
+     }
+    }
+   }
+  }
+ }
+}

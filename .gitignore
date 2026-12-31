@@ -1,0 +1,17 @@
+node_modules/
+.next/
+.env
+.env.local
+next-env.d.ts
+*.tsbuildinfo
+contracts/target/
+**/test_snapshots/
+.DS_Store
+.data/
+packages/*/dist/
+.price-guard/
+.vercel/
+.claude/
+.agents/
+.env*
+!.env.example

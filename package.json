@@ -1,0 +1,50 @@
+{
+  "name": "longtokit-stellar-price-guard",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Multi-oracle price guard for Soroban: median of SEP-40 oracles, rejects stale or divergent prices. Next.js dashboard + TypeScript scripts.",
+  "license": "MIT",
+  "workspaces": [
+    "packages/*"
+  ],
+  "engines": {
+    "node": ">=22.13 <25"
+  },
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test:contracts": "cd contracts && cargo test",
+    "deploy": "bash scripts/deploy.sh",
+    "setup": "tsx scripts/setup.ts",
+    "demo": "tsx scripts/demo.ts",
+    "chainlink": "tsx scripts/chainlink.ts",
+    "test": "tsx --test tests/*.test.ts",
+    "deploy:subscription": "bash scripts/deploy-subscription.sh",
+    "demo:subscription": "tsx scripts/demo-subscription.ts",
+    "watch": "tsx scripts/watch.ts",
+    "build:sdk": "npm run build -w @longtokit/stellar",
+    "build:packages": "npm run build:sdk && npm run build -w @longtokit/stellar-cli",
+    "refeed": "tsx scripts/refeed.ts",
+    "evidence": "tsx scripts/evidence.ts",
+    "finish:testnet": "bash scripts/finish-testnet.sh",
+    "vercel:redis": "bash scripts/vercel-redis.sh",
+    "ship": "bash scripts/ship.sh"
+  },
+  "dependencies": {
+    "@stellar/stellar-sdk": "^17.4.0",
+    "@stellar/varial-sdk": "^7.0.0",
+    "marked": "^18.4.5",
+    "next": "^16.0.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.6.0"
+  }
+}
