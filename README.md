@@ -235,4 +235,4 @@ Subscription: a treasury paid for another account's team plan [`9f8bae0f…`](ht
 
 ## License
 
-MIT
+[MIT](LICENSE). Copyright (c) 2026 LongToKit.

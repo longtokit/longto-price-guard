@@ -4,6 +4,7 @@
   "private": true,
   "description": "Multi-oracle price guard for Soroban: median of SEP-40 oracles, rejects stale or divergent prices. Next.js dashboard + TypeScript scripts.",
   "license": "MIT",
+  "author": "LongToKit",
   "workspaces": [
     "packages/*"
   ],
